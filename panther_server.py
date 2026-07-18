@@ -1,3 +1,4 @@
+import os
 from google import genai
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
@@ -5,8 +6,8 @@ from pydantic import BaseModel
 import uvicorn
 from typing import List
 
-# AI कॉन्फिगरेशन
-GOOGLE_API_KEY = "YOUR_API_KEY_HERE"
+# AI कॉन्फिगरेशन (Render च्या तिजोरीतून Key घेईल)
+GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY", "YOUR_API_KEY_HERE")
 client = genai.Client(api_key=GOOGLE_API_KEY)
 
 app = FastAPI(title="P.A.N.T.H.E.R. Core Grid")
